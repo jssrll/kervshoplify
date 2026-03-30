@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>KervShopLify</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <meta name="description" content="KervShopLify - Shop the best products with amazing deals and offers">
+</head>
+<body>
+    <div class="dark-mode-toggle" id="darkModeToggle">
+        <i class="fas fa-moon"></i>
+    </div>
+
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+        <p>Loading KervShopLify...</p>
+    </div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo" id="homeLink">
+                <i class="fas fa-crown"></i>
+                <span>KervShopLify</span>
+            </div>
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search thousands of products...">
+                <button id="searchBtn"><i class="fas fa-search"></i></button>
+            </div>
+            <div class="nav-icons">
+                <div class="nav-icon" id="filterIcon">
+                    <i class="fas fa-sliders-h"></i>
+                    <span class="nav-label">Filter</span>
+                </div>
+                <div class="nav-icon" id="compareIcon" onclick="showComparison()">
+                    <i class="fas fa-chart-line"></i>
+                    <span class="nav-label">Compare</span>
+                </div>
+                <div class="nav-icon" id="ordersIcon" style="display: none;">
+                    <i class="fas fa-truck"></i>
+                    <span class="nav-label">Orders</span>
+                </div>
+                <div class="nav-icon cart-icon" id="cartIcon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                    <span class="nav-label">Cart</span>
+                </div>
+                <div class="nav-icon user-icon" id="userIcon">
+                    <i class="fas fa-user"></i>
+                    <span class="nav-label">Account</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="flash-sale-banner" id="flashSaleBanner">
+        <div class="flash-sale-content">
+            <div class="flash-sale-icon">⚡</div>
+            <div class="flash-sale-text">
+                <h3>FLASH SALE!</h3>
+                <p>Limited time offers - Up to 50% OFF</p>
+            </div>
+            <div class="flash-sale-timer" id="flashSaleTimer">
+                <div class="timer-unit"><span id="hours">00</span><span>Hrs</span></div>
+                <div class="timer-unit"><span id="minutes">00</span><span>Min</span></div>
+                <div class="timer-unit"><span id="seconds">00</span><span>Sec</span></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="hero-banner">
+        <div class="hero-content">
+            <h1>Welcome to KervShopLify</h1>
+            <p>Your Premier Online Shopping Destination</p>
+            <button class="shop-now-btn" id="shopNowBtn">Shop Now</button>
+        </div>
+    </div>
+
+    <div class="section-title">
+        <h2><i class="fas fa-th-large"></i> Shop by Category</h2>
+        <p>Find exactly what you're looking for</p>
+    </div>
+    <div class="categories">
+        <div class="category active" data-category="all">
+            <i class="fas fa-th-large"></i>
+            <span>All Products</span>
+        </div>
+        <div class="category" data-category="electronics">
+            <i class="fas fa-mobile-alt"></i>
+            <span>Electronics</span>
+        </div>
+        <div class="category" data-category="fashion">
+            <i class="fas fa-tshirt"></i>
+            <span>Fashion</span>
+        </div>
+        <div class="category" data-category="home">
+            <i class="fas fa-home"></i>
+            <span>Home & Living</span>
+        </div>
+        <div class="category" data-category="beauty">
+            <i class="fas fa-heart"></i>
+            <span>Beauty</span>
+        </div>
+    </div>
+
+    <div class="filter-sidebar" id="filterSidebar">
+        <div class="filter-header">
+            <h3><i class="fas fa-filter"></i> Filter Products</h3>
+            <button class="close-filter" id="closeFilter">&times;</button>
+        </div>
+        <div class="filter-content">
+            <div class="filter-section">
+                <h4>Price Range</h4>
+                <div class="price-range">
+                    <input type="range" id="priceMin" min="0" max="30000" value="0" step="100">
+                    <input type="range" id="priceMax" min="0" max="30000" value="30000" step="100">
+                </div>
+                <div class="price-values">
+                    <span>₱<span id="minPriceValue">0</span></span>
+                    <span>₱<span id="maxPriceValue">30000</span></span>
+                </div>
+            </div>
+            <div class="filter-section">
+                <h4>Rating</h4>
+                <div class="rating-filter">
+                    <label><input type="checkbox" value="4"> ★★★★☆ & above (4+ stars)</label>
+                    <label><input type="checkbox" value="3"> ★★★☆☆ & above (3+ stars)</label>
+                    <label><input type="checkbox" value="2"> ★★☆☆☆ & above (2+ stars)</label>
+                </div>
+            </div>
+            <div class="filter-section">
+                <h4>Sort By</h4>
+                <select id="sortBy">
+                    <option value="default">Default</option>
+                    <option value="price_asc">Price: Low to High</option>
+                    <option value="price_desc">Price: High to Low</option>
+                    <option value="rating">Highest Rated</option>
+                    <option value="popular">Most Popular</option>
+                    <option value="newest">Newest Arrivals</option>
+                </select>
+            </div>
+            <button class="apply-filter-btn" id="applyFilterBtn">Apply Filters</button>
+            <button class="reset-filter-btn" id="resetFilterBtn">Reset All Filters</button>
+        </div>
+    </div>
+
+    <div class="products-container">
+        <div class="products-grid" id="productsGrid">
+        </div>
+    </div>
+
+    <div class="recommendations-section" id="recommendationsSection">
+        <div class="section-title">
+            <h2><i class="fas fa-star"></i> Recommended For You</h2>
+            <p>Based on your browsing history</p>
+        </div>
+        <div class="recommendations-grid" id="recommendationsGrid">
+        </div>
+    </div>
+
+    <div class="quick-actions">
+        <button class="quick-action-btn" id="faqBtn">
+            <i class="fas fa-question-circle"></i>
+            <span>FAQ</span>
+        </button>
+        <button class="quick-action-btn" id="serviceBtn">
+            <i class="fas fa-headset"></i>
+            <span>Service Center</span>
+        </button>
+        <button class="quick-action-btn" id="referralBtn">
+            <i class="fas fa-users"></i>
+            <span>Refer & Earn</span>
+        </button>
+    </div>
+
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3><i class="fas fa-shopping-bag"></i> Your Shopping Cart</h3>
+            <button class="close-cart" id="closeCart">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-footer">
+            <div class="cart-subtotal">
+                <span>Subtotal:</span>
+                <span id="cartSubtotal">₱0</span>
+            </div>
+            <div class="cart-shipping">
+                <span>Shipping:</span>
+                <span id="cartShipping">Calculated at checkout</span>
+            </div>
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">₱0</span>
+            </div>
+            <button class="checkout-btn" id="checkoutBtn">
+                <i class="fas fa-credit-card"></i> Proceed to Checkout
+            </button>
+        </div>
+    </div>
+
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-sign-in-alt"></i> Welcome Back!</h2>
+                <button class="close-modal" id="closeLoginModal">&times;</button>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label><i class="fas fa-envelope"></i> Email Address</label>
+                    <input type="email" id="loginEmail" required placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-lock"></i> Password</label>
+                    <input type="password" id="loginPassword" required placeholder="Enter your password">
+                </div>
+                <button type="submit" class="submit-btn"><i class="fas fa-sign-in-alt"></i> Login</button>
+                <p class="form-footer">New to KervShopLify? <a href="#" id="switchToRegister">Create an account</a></p>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-user-plus"></i> Join KervShopLify</h2>
+                <button class="close-modal" id="closeRegisterModal">&times;</button>
+            </div>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> Full Name</label>
+                    <input type="text" id="regFullName" required placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-envelope"></i> Email Address</label>
+                    <input type="email" id="regEmail" required placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-phone"></i> Phone Number</label>
+                    <input type="tel" id="regPhone" placeholder="Enter your phone number">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-map-marker-alt"></i> Delivery Address</label>
+                    <textarea id="regAddress" rows="2" placeholder="Enter your complete delivery address"></textarea>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-lock"></i> Password</label>
+                    <input type="password" id="regPassword" required placeholder="Create a password (min. 6 characters)">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-check-circle"></i> Confirm Password</label>
+                    <input type="password" id="regConfirmPassword" required placeholder="Confirm your password">
+                </div>
+                <button type="submit" class="submit-btn"><i class="fas fa-user-check"></i> Register</button>
+                <p class="form-footer">Already have an account? <a href="#" id="switchToLogin">Login here</a></p>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="profileModal">
+        <div class="modal-content profile-modal">
+            <div class="modal-header">
+                <h2><i class="fas fa-id-card"></i> My Profile</h2>
+                <button class="close-modal" id="closeProfileModal">&times;</button>
+            </div>
+            <div class="profile-content">
+                <div class="profile-avatar"><i class="fas fa-user-circle"></i></div>
+                <div class="profile-info" id="profileInfo"></div>
+                <div class="profile-stats">
+                    <div class="stat-card"><i class="fas fa-shopping-bag"></i><span id="totalOrders">0</span><p>Total Orders</p></div>
+                    <div class="stat-card"><i class="fas fa-star"></i><span id="pointsBalance">0</span><p>Loyalty Points</p></div>
+                    <div class="stat-card"><i class="fas fa-users"></i><span id="referralCount">0</span><p>Referrals</p></div>
+                </div>
+                <div class="profile-actions">
+                    <button class="logout-btn" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="ordersModal">
+        <div class="modal-content orders-modal">
+            <div class="modal-header">
+                <h2><i class="fas fa-truck"></i> My Orders</h2>
+                <button class="close-modal" id="closeOrdersModal">&times;</button>
+            </div>
+            <div class="orders-content" id="ordersContent"></div>
+        </div>
+    </div>
+
+    <div class="modal" id="compareModal">
+        <div class="modal-content compare-modal">
+            <div class="modal-header">
+                <h2><i class="fas fa-chart-line"></i> Product Comparison</h2>
+                <button class="close-modal" id="closeCompareModal">&times;</button>
+            </div>
+            <div class="compare-content" id="compareContent"></div>
+        </div>
+    </div>
+
+    <div class="modal" id="referralModal">
+        <div class="modal-content referral-modal">
+            <div class="modal-header">
+                <h2><i class="fas fa-gift"></i> Refer & Earn Rewards!</h2>
+                <button class="close-modal" id="closeReferralModal">&times;</button>
+            </div>
+            <div class="referral-content">
+                <div class="referral-info">
+                    <i class="fas fa-share-alt"></i>
+                    <h3>Share & Earn Points!</h3>
+                    <p>Invite friends to join KervShopLify and earn 100 loyalty points for each referral!</p>
+                </div>
+                <div class="referral-code-box">
+                    <label>Your Referral Code:</label>
+                    <div class="code-display" id="referralCodeDisplay">LOADING...</div>
+                    <button class="copy-code-btn" onclick="copyReferralCode()"><i class="fas fa-copy"></i> Copy Code</button>
+                </div>
+                <div class="referral-stats">
+                    <div class="stat">
+                        <span>Total Referrals:</span>
+                        <strong id="totalReferralsDisplay">0</strong>
+                    </div>
+                    <div class="stat">
+                        <span>Points Earned:</span>
+                        <strong id="pointsEarnedDisplay">0</strong>
+                    </div>
+                </div>
+                <div class="social-share">
+                    <h4>Share with friends:</h4>
+                    <div class="share-buttons">
+                        <button onclick="shareOnFacebook()" class="share-btn facebook"><i class="fab fa-facebook-f"></i> Facebook</button>
+                        <button onclick="shareOnTwitter()" class="share-btn twitter"><i class="fab fa-twitter"></i> Twitter</button>
+                        <button onclick="shareOnWhatsApp()" class="share-btn whatsapp"><i class="fab fa-whatsapp"></i> WhatsApp</button>
+                        <button onclick="copyShareLink()" class="share-btn link"><i class="fas fa-link"></i> Copy Link</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="faqModal">
+        <div class="modal-content faq-modal">
+            <div class="modal-header">
+                <h2><i class="fas fa-question-circle"></i> Frequently Asked Questions</h2>
+                <button class="close-modal" id="closeFaqModal">&times;</button>
+            </div>
+            <div class="faq-content">
+                <div class="faq-section">
+                    <h3><i class="fas fa-shopping-cart"></i> Shopping</h3>
+                    <div class="faq-item"><div class="faq-question">How do I place an order?</div><div class="faq-answer">Browse products, add to cart, and checkout. Login required.</div></div>
+                    <div class="faq-item"><div class="faq-question">How do I track my order?</div><div class="faq-answer">Click the Orders icon in navigation to view all orders and tracking.</div></div>
+                </div>
+                <div class="faq-section">
+                    <h3><i class="fas fa-truck"></i> Shipping</h3>
+                    <div class="faq-item"><div class="faq-question">What are shipping costs?</div><div class="faq-answer">Free shipping on orders over ₱1,000. Standard shipping ₱99.</div></div>
+                </div>
+                <div class="faq-section">
+                    <h3><i class="fas fa-star"></i> Loyalty Points</h3>
+                    <div class="faq-item"><div class="faq-question">How do I earn points?</div><div class="faq-answer">Earn 10 points per ₱100 spent. Refer friends for 100 bonus points!</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
